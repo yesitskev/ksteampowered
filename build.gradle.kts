@@ -1,11 +1,12 @@
 import com.vanniktech.maven.publish.JavadocJar
 import com.vanniktech.maven.publish.KotlinJvm
+import com.vanniktech.maven.publish.SonatypeHost
 
 plugins {
     kotlin("jvm") version "2.4.21"
     kotlin("plugin.serialization") version "2.4.21"
     id("org.jetbrains.dokka") version "2.2.0"
-    id("com.vanniktech.maven.publish") version "0.37.0"
+    id("com.vanniktech.maven.publish") version "0.30.0"
     id("org.jetbrains.kotlinx.kover") version "0.9.11"
     id("org.jlleitschuh.gradle.ktlint") version "15.0.1"
 }
@@ -94,16 +95,19 @@ dokka {
 }
 
 mavenPublishing {
-    // Uploads a deployment but stops short of releasing it. The release workflow calls
-    // publishAndReleaseToMavenCentral instead, so the GitHub release is the only thing that makes a version public.
-    publishToMavenCentral()
-
-    // Maven Central rejects unsigned artifacts. Locally the signing.* properties apply; in CI the key arrives
-    // through ORG_GRADLE_PROJECT_signingInMemoryKey.
+    publishToMavenCentral(SonatypeHost.CENTRAL_PORTAL, automaticRelease = true)
     signAllPublications()
 
     configure(KotlinJvm(javadocJar = JavadocJar.Dokka("dokkaGeneratePublicationHtml"), sourcesJar = true))
 
-    // Coordinates and POM are read from gradle.properties: group and version, plus the POM_* keys that Maven
-    // Central requires a complete set of.
+    coordinates(
+        groupId = project.group.toString(),
+        artifactId = "ksteampowered",
+        version = project.version.toString(),
+    )
+
+    pom {
+        name.set("ksteampowered")
+        description.set("A lightweight Kotlin library for interacting with the Steam Web API.")
+    }
 }

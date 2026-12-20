@@ -19,7 +19,8 @@ small sample of accounts and matches; see [what has been verified](#what-has-bee
 ## Requirements
 
 - **JDK 17 or newer.**
-- **Kotlin 2.0 or newer.** The library is compiled at API and language version 2.0.
+- **Kotlin 2.3 or newer.** An older compiler cannot read the Kotlin 2.4 standard library and kotlinx.serialization 1.12
+  that the library depends on.
 - An [API key](https://steamcommunity.com/dev/apikey), for the endpoints marked below.
 
 ## Setup
