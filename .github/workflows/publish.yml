@@ -1,0 +1,52 @@
+name: Publish
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+jobs:
+  publish-maven-central:
+    name: Publish to Maven Central
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Test
+        run: ./gradlew test --stacktrace
+
+      # On a release this is the point of no return, since a Maven Central release is permanent. A manual run only
+      # uploads a deployment, which can be inspected and dropped in the portal.
+      - name: Publish ksteampowered to Maven Central
+        env:
+          ORG_GRADLE_PROJECT_mavenCentralUsername: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
+          ORG_GRADLE_PROJECT_mavenCentralPassword: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
+          ORG_GRADLE_PROJECT_signingInMemoryKey: ${{ secrets.SIGNING_KEY }}
+          ORG_GRADLE_PROJECT_signingInMemoryKeyId: ${{ secrets.SIGNING_KEY_ID }}
+          ORG_GRADLE_PROJECT_signingInMemoryKeyPassword: ${{ secrets.SIGNING_KEY_PASSWORD }}
+          EVENT_NAME: ${{ github.event_name }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          set -euo pipefail
+          task=publishToMavenCentral
+          args=()
+          if [[ "$EVENT_NAME" == "release" ]]; then
+            # Strip a leading 'v' from the tag if present (e.g. v1.2.3 -> 1.2.3).
+            version="${RELEASE_TAG#v}"
+            echo "Publishing version: ${version}"
+            task=publishAndReleaseToMavenCentral
+            args+=("-Pversion=${version}")
+          else
+            echo "Non-release dispatch — falling back to gradle.properties version."
+          fi
+          ./gradlew "$task" "${args[@]}" --stacktrace

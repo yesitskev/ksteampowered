@@ -1,0 +1,35 @@
+{
+  "response": {
+    "players": [
+      {
+        "steamid": "76561198036531444",
+        "communityvisibilitystate": 3,
+        "profilestate": 1,
+        "personaname": "Example Player",
+        "commentpermission": 1,
+        "profileurl": "https://steamcommunity.com/id/example/",
+        "avatar": "https://avatars.steamstatic.com/0123456789abcdef0123456789abcdef01234567.jpg",
+        "avatarmedium": "https://avatars.steamstatic.com/0123456789abcdef0123456789abcdef01234567_medium.jpg",
+        "avatarfull": "https://avatars.steamstatic.com/0123456789abcdef0123456789abcdef01234567_full.jpg",
+        "avatarhash": "0123456789abcdef0123456789abcdef01234567",
+        "lastlogoff": 1796990000,
+        "personastate": 1,
+        "realname": "Example",
+        "primaryclanid": "103582791429521408",
+        "timecreated": 1262304000,
+        "personastateflags": 0,
+        "gameextrainfo": "Dota 2",
+        "gameid": "570",
+        "gameserverip": "0.0.0.0:0",
+        "loccountrycode": "ZA",
+        "locstatecode": "11",
+        "loccityid": 10934
+      },
+      {
+        "steamid": "76561198087633444",
+        "communityvisibilitystate": 1,
+        "personaname": "Private Player"
+      }
+    ]
+  }
+}
